@@ -47,7 +47,7 @@ StudyBloom：个人学习计划日历 PWA。前端 React 19 + Vite + TypeScript 
 - 离线策略是**明示而非伪装**：断网时 `OfflineBanner` 提示，写操作失败就报错重试，不伪造离线保存成功。
 - `vercel.json` 全量 rewrite 到 `index.html`（SPA 路由刷新不 404 依赖它）。
 
-**测试**：Vitest + jsdom + Testing Library（setup 在 `src/test/setup.ts`）。现有测试只覆盖 services/utils 的纯逻辑；依赖网络的 Supabase 调用不做单测，RLS 隔离必须按 `supabase/README.md` 的双账号流程在真实项目上验证。
+**测试**：Vitest + jsdom + Testing Library（setup 在 `src/test/setup.ts`）。运行 `npm test` 执行本地 Vitest 测试，由测试运行器发现用例；本地测试不能验证真实 Supabase 项目的 RLS 隔离，必须按 `supabase/README.md` 的双账号流程在真实项目上验证。
 
 ## 文档与规则
 
